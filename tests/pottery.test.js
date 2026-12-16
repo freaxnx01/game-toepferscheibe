@@ -343,3 +343,19 @@ test('hollowStep latched pull never presses', () => {
   const shrink = P.hollowStep({ floor: 0.5, holeR: 0.5, pull: true }, p, 1, 0.2, 0.5);
   assert.equal(shrink.holeR, 0.5); assert.equal(shrink.floor, 0.5);
 });
+
+test('musicVolume: clamps and falls back to the default', () => {
+  assert.equal(P.musicVolume(null), P.MUSIC_DEFAULT_VOLUME);
+  assert.equal(P.musicVolume('abc'), P.MUSIC_DEFAULT_VOLUME);
+  assert.equal(P.musicVolume('0'), 0);
+  assert.equal(P.musicVolume(5), 1);
+  assert.equal(P.musicVolume(-1), 0);
+  assert.equal(P.musicVolume('0.4'), 0.4);
+});
+
+test('musicGain: off is silent, on scales with the slider', () => {
+  assert.equal(P.musicGain(false, 1), 0);
+  assert.equal(P.musicGain(true, 0), 0);
+  assert.equal(P.musicGain(true, 1), P.MUSIC_GAIN);
+  assert.ok(Math.abs(P.musicGain(true, 0.5) - P.MUSIC_GAIN / 2) < 1e-12);
+});

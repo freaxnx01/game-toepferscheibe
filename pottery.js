@@ -109,7 +109,11 @@
     const safari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
     return ios && safari && standalone !== true && displayStandalone !== true;
   };
-  const api = { WALL_DEFAULT, FLOOR_DEFAULT, WALL_MIN, WALL_MAX, FLOOR_MIN, HOLE_THUMB, PRESS_MARGIN, wallFor, holeFor, hollowStep, WET_DRY_MS, WET_RATE, wetStep, wetRoughness, outlineRings, fireSteps, FLOW_TAU, flowFactor, flowStep, CORNERS, NOTCH_DEPTH, NOTCH_HALF_WIDTH, NOTCH_MIN_GAP, MAX_NOTCHES, notchBlock, cornerFactor, rimDrop, addNotch, angleOf, outline, buildMesh, MOTOR_GAIN, rubGain, RINGS, MINR, MAXR, HMIN, HMAX, MAX_WORKS, defaultProfile, lumpShape, newId, makeShape, canEdit, upsertEntry, needsHomeHint };
+  const MUSIC_GAIN = 0.2;  // loudness of the Suno track at 100 % slider; tune by ear
+  const MUSIC_DEFAULT_VOLUME = 0.7;
+  const musicVolume = (v) => { const n = Number(v); return v === null || v === undefined || v === '' || !Number.isFinite(n) ? MUSIC_DEFAULT_VOLUME : Math.min(1, Math.max(0, n)); };
+  const musicGain = (on, volume) => (on ? MUSIC_GAIN * musicVolume(volume) : 0);
+  const api = { MUSIC_GAIN, MUSIC_DEFAULT_VOLUME, musicVolume, musicGain, WALL_DEFAULT, FLOOR_DEFAULT, WALL_MIN, WALL_MAX, FLOOR_MIN, HOLE_THUMB, PRESS_MARGIN, wallFor, holeFor, hollowStep, WET_DRY_MS, WET_RATE, wetStep, wetRoughness, outlineRings, fireSteps, FLOW_TAU, flowFactor, flowStep, CORNERS, NOTCH_DEPTH, NOTCH_HALF_WIDTH, NOTCH_MIN_GAP, MAX_NOTCHES, notchBlock, cornerFactor, rimDrop, addNotch, angleOf, outline, buildMesh, MOTOR_GAIN, rubGain, RINGS, MINR, MAXR, HMIN, HMAX, MAX_WORKS, defaultProfile, lumpShape, newId, makeShape, canEdit, upsertEntry, needsHomeHint };
   if (typeof window !== 'undefined') window.Pottery = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();
