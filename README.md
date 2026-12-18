@@ -24,6 +24,11 @@ Play it: <https://github.freaxnx01.ch/game-toepferscheibe/>
 - **Klang an/aus** (off by default) — soft motor hum while the wheel turns, plus a clay rub
   sound that follows how fast your finger moves
 
+- **Musik an/aus** and **Lautstärke** (bottom left, on by default, saved in the browser) — the title
+  song plays on a loop after the first tap; independent of „Klang“
+
+Musik: made with Suno (freaxnx01).
+
 ## Datenschutz / Privacy
 
 **Deutsch.** Dieses Spiel zählt Besuche und Spielstarts mit **Umami**, selbst gehostet auf

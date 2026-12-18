@@ -8,6 +8,7 @@ All notable changes to this project are documented here, following
 
 ### Added
 
+- `2026-12-16 21:00` **Titelmusik** beim Töpfern: ein ruhiges Lied läuft nach dem ersten Antippen durchgehend. Unten links lässt sich die **Musik** aus- und einschalten und die **Lautstärke** einstellen; die Geräusche (Klang) bleiben davon getrennt (#16).
 - Aushöhlen als erster Schritt: in der Mitte drücken macht das Loch tiefer, nach aussen ziehen macht es weiter (#8).
 - Nasser Glanz: Der Ton glänzt beim Formen stellenweise nass und trocknet in einigen Sekunden ab (#7).
 - Galerie: Werke lassen sich in 3D anschauen und drehen (#13).
